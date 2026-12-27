@@ -11,6 +11,16 @@ export const RESOURCES = [
     related: { label: 'PIP guide', href: '/benefits/pip/' },
   },
   {
+    title: 'My weekly PIP symptom log',
+    href: '/guides/weekly-pip-symptom-log.pdf',
+    pages: 12,
+    audience: 'For adults claiming or getting PIP',
+    icon: 'clock',
+    blurb:
+      'A 4 week log based on the 12 PIP activities. Use quick codes each day to record help, aids, safety and time taken, plus pain, tiredness, sleep and mood, then pull it together into a summary for your form, assessment or a change of circumstances.',
+    related: { label: 'The PIP activities', href: '/benefits/pip/activities/' },
+  },
+  {
     title: 'Our autism planner',
     href: '/guides/our-autism-planner.pdf',
     pages: 33,
