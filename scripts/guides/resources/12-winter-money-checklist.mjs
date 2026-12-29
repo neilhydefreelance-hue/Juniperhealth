@@ -1,0 +1,26 @@
+import { page, box, check, lined } from '../lib/template.mjs';
+export default {
+  slug: 'winter-money-checklist',
+  title: 'Winter money saving checklist',
+  short: 'Winter money saving checklist',
+  description: 'A printable checklist of help with energy, water, council tax, phone, health costs and benefits for disabled people and carers in England and Wales.',
+  lead: 'Work through this checklist to make sure you are getting the help you can with <strong>energy</strong>, <strong>water</strong>, <strong>council tax</strong>, <strong>phone and broadband</strong>, <strong>health costs</strong> and <strong>benefits</strong>. Tick each one off as you check it.',
+  badges: ['Energy and water', 'Council tax', 'Health costs', 'Benefits check'],
+  eyebrow: 'Free printable checklist',
+  sources: [['GOV.UK, Warm Home Discount Scheme', 'https://www.gov.uk/the-warm-home-discount-scheme'], ['GOV.UK, Cold Weather Payment', 'https://www.gov.uk/cold-weather-payment'], ['GOV.UK, Winter Fuel Payment', 'https://www.gov.uk/winter-fuel-payment'], ['GOV.UK, Council Tax: discounts for disabled people', 'https://www.gov.uk/council-tax/discounts-for-disabled-people'], ['NHS, Help with prescription costs', 'https://www.nhs.uk/nhs-services/prescriptions/']],
+  help: '<table><tbody><tr><td><strong>Your energy supplier</strong></td><td>Ask about payment plans, grants and the Priority Services Register</td></tr><tr><td><strong>StepChange</strong> (free debt advice)</td><td>0800 138 1111</td></tr></tbody></table>',
+  body: [
+    page('Energy and water', 'Keeping warm for less', `
+      ${check(['<strong>Warm Home Discount:</strong> a £150 discount on your electricity bill each winter. Many people on means-tested benefits get it automatically. Check your letter or ask your supplier.', '<strong>Cold Weather Payments:</strong> £25 for each 7 day spell of very cold weather, between 1 November and 31 March, if you get certain benefits. Paid automatically.', '<strong>Winter Fuel Payment:</strong> a yearly payment for people over State Pension age, depending on income.', '<strong>Priority Services Register:</strong> free extra help from your energy supplier, network operator and water company, such as warning of power cuts. Ask each one to add you.', '<strong>Medical equipment:</strong> if you use equipment such as a dialysis machine or oxygen at home, ask your hospital team whether the NHS can refund the electricity costs.', '<strong>Energy debt:</strong> ask your supplier about a payment plan, and whether it has a hardship fund or grant.', '<strong>Water:</strong> check <strong>WaterSure</strong> (England) or <strong>WaterSure Wales</strong> if you have a meter, get a means-tested benefit and use a lot of water because of a medical condition. Ask about <strong>social tariffs</strong>.'])}
+      ${box('<p>If you are disabled or have a long-term condition, keeping warm matters for your health. If you cannot afford to heat your home, speak to your supplier, your council or a free adviser straight away.</p>', 'care')}
+    `),
+    page('Council tax, phone and TV', 'Cutting household bills', `
+      ${check(['<strong>Council Tax Reduction:</strong> if you are on a low income or get benefits. Apply to your council.', '<strong>Disabled Band Reduction Scheme:</strong> if your home has been adapted or has extra space because of a disabled person, your bill may be charged one band lower.', '<strong>Severe mental impairment:</strong> people with dementia, a severe learning disability or a severe brain injury may be disregarded for council tax, with a doctor\'s certificate and a qualifying benefit.', '<strong>Backdating:</strong> ask your council to backdate any discount you should have had.', '<strong>Broadband and phone social tariffs:</strong> cheaper deals if you get means-tested benefits, and some accept PIP.', '<strong>Free directory enquiries (195):</strong> if a disability means you cannot use a phone book.', '<strong>TV licence:</strong> 50% off if you are blind or severely sight impaired, and free if you are 75 or over and get Pension Credit.'])}
+    `),
+    page('Health and benefits', 'Health costs and checking your benefits', `
+      ${check(['<strong>Prescriptions:</strong> free for everyone in Wales. In England, check if you are exempt, or get a <strong>medical exemption certificate</strong> or a <strong>prescription prepayment certificate</strong>.', '<strong>NHS Low Income Scheme:</strong> help with prescriptions, dental care, eye care and travel to hospital if you are on a low income.', '<strong>Benefits check:</strong> use a free benefits calculator, such as Turn2us, to check you are getting everything. Many people miss out on Pension Credit, Attendance Allowance and Carer\'s Allowance.', '<strong>Travel:</strong> check you have a Disabled Persons Railcard, a bus pass and a Blue Badge, if you can get them.', '<strong>Grants:</strong> charities and local councils may help with essentials. Ask your council about its local welfare or household support scheme.'])}
+      ${lined('Things I need to follow up, and who to call', 50)}
+      <p class="small">Read more at juniperhealth.info/support, including help with bills, health costs and travel.</p>
+    `),
+  ].join(''),
+};
