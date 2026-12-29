@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { RESOURCES } from '../data/resources';
+import { RESOURCES, RESOURCE_GROUPS } from '../data/resources';
 import { abs, SITE_ID } from '../lib/schema';
 
 const schema = [
@@ -21,7 +21,7 @@ const schema = [
 ---
 <BaseLayout
   title="Free printable resources"
-  description="Free printable guides and planners from Juniper Health, including our PIP form guide and an autism planner for parents and children to use together."
+  description="Free printable guides, planners and letter templates from Juniper Health, for PIP, Attendance Allowance, DLA, Universal Credit, health, work and carers."
   crumbs={[{ name: 'Home', href: '/' }, { name: 'Free resources', href: '/resources/' }]}
   schema={schema}
 >
@@ -30,11 +30,14 @@ const schema = [
       <h1>Free printable resources</h1>
       <p class="lead">Guides and planners you can download, print and fill in. They are free, and printed on white pages to save ink.</p>
     </header>
+    {RESOURCE_GROUPS.map((group) => (
+    <section style="margin-top:var(--space-2xl)">
+    <h2>{group}</h2>
     <div class="grid">
-      {RESOURCES.map((r) => (
+      {RESOURCES.filter((r) => r.group === group).map((r) => (
         <article class="card">
           <span class="card__icon"><Icon name={r.icon} /></span>
-          <h2><a class="card__link" href={r.href} download>{r.title}</a></h2>
+          <h3><a class="card__link" href={r.href} download>{r.title}</a></h3>
           <p class="small muted">{r.audience}</p>
           <p>{r.blurb}</p>
           <p class="small muted">PDF, {r.pages} pages, A4. Also see our <a href={r.related.href} style="position:relative;z-index:1">{r.related.label}</a>.</p>
@@ -42,6 +45,8 @@ const schema = [
         </article>
       ))}
     </div>
+    </section>
+    ))}
     <div class="prose" style="margin-top:var(--space-2xl)">
       <h2>Using our resources</h2>
       <p>You are welcome to print and share our resources for personal use, or with families, schools and support groups, as long as you do not charge for them or change them. They are general information, not medical, legal or financial advice.</p>
